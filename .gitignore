@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pkl
+*.pickle
+
+# Virtual environment
+.venv/
+env/
+venv/
+
+# Environment variables
+.env
+
+# Jupyter Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# Dataset folder (if large, optional)
+datasets/
+data/
+
+# Model checkpoints (if large)
+models/
+
+# OS-specific
+.DS_Store
+Thumbs.db

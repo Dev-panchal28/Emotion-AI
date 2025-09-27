@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up - Emotion AI</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <canvas id="backgroundParticles"></canvas>
+
+  <div class="signup-wrapper">
+    <div class="signup-card fade-in">
+      
+      <!-- Icon -->
+      <div class="signup-icon">🚀</div>
+      <h2 class="signup-title">Create your Emotion AI account</h2>
+      <p class="signup-subtitle">Join us and explore AI-powered emotion detection.</p>
+
+      <!-- Toast Notification -->
+      <div id="toast" class="toast"></div>
+
+      <!-- Step 1: Choose method -->
+      <div id="step1" class="step active">
+        <input type="email" id="emailInput" class="input-field" placeholder="📧 Email address">
+        <button type="button" class="primary-btn" onclick="sendEmailOTP()">Continue with Email</button>
+
+        <div class="divider"><span>OR</span></div>
+
+        <input type="tel" id="phoneInput" class="input-field" placeholder="📱 Phone number">
+        <button type="button" class="primary-btn" onclick="sendPhoneOTP()">Continue with Phone</button>
+
+        <div class="divider"><span>OR</span></div>
+
+        <button type="button" class="social-btn" onclick="googleSignupDirect()">
+          <img src="{{ url_for('static', filename='images/google-icon.jpg') }}" 
+               width="40" height="40" alt="Google icon" class="icon">
+          Continue with Google
+        </button>
+
+        <p class="switch-link">Already have an account? <a href="/login">Log in</a></p>
+      </div>
+
+      <!-- Step 2: Email OTP -->
+      <div id="step2" class="step hidden">
+        <p class="instruction">Enter the OTP sent to <span id="showEmail"></span></p>
+        <input type="text" id="emailOtpInput" class="input-field" placeholder="🔢 Enter OTP">
+        <button type="button" class="primary-btn" onclick="verifyEmailOTP()">Verify</button>
+        <button type="button" class="secondary-btn" onclick="backToStep1()">Back</button>
+      </div>
+
+      <!-- Step 3: Phone OTP -->
+      <div id="step3" class="step hidden">
+        <p class="instruction">Enter the OTP sent to <span id="showPhone"></span></p>
+        <input type="text" id="phoneOtpInput" class="input-field" placeholder="🔢 Enter OTP">
+        <button type="button" class="primary-btn" onclick="verifyPhoneOTP()">Verify</button>
+        <button type="button" class="secondary-btn" onclick="backToStep1()">Back</button>
+      </div>
+
+      <!-- Step 4: Final Details -->
+      <form method="POST" action="/signup" id="step4" class="step hidden">
+        <input type="hidden" name="email" id="finalEmail">
+        <input type="hidden" name="phone" id="finalPhone">
+        <input type="hidden" name="provider" id="finalProvider">
+
+        <input type="text" name="username" id="username" class="input-field" placeholder="👤 Username" required>
+        <input type="text" name="nickname" id="nickname" class="input-field" placeholder="💬 Nickname (optional)">
+        <input type="password" name="password" id="password" class="input-field" placeholder="🔒 Password" required>
+
+        <button type="submit" class="primary-btn">Sign Up</button>
+      </form>
+
+      <!-- Legal Links -->
+      <div class="legal">
+        <p>
+          <a href="/terms">Terms of Use</a> &nbsp;|&nbsp;
+          <a href="/privacy">Privacy Policy</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Background animation -->
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <!-- Signup Flow -->
+  <script src="{{ url_for('static', filename='js/signup_flow.js') }}"></script>
+
+  <script>
+    function googleSignupDirect() {
+      // TODO: Add Google OAuth integration
+      alert("Google signup direct flow triggered!");
+    }
+  </script>
+
+</body>
+</html>

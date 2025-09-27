@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Face Emotion Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/face_detector.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ url_for('static', filename='js/face_detector.js') }}" defer></script>
+</head>
+<body>
+  <div class="face-detector-container">
+    <h2>Face Detection</h2>
+
+    <!-- Toggle Buttons -->
+    <div class="toggle-buttons">
+      <button class="webcam-btn" onclick="activateWebcamMode()">Use Webcam</button>
+      <button class="analyze-btn" onclick="useUpload()">Use Upload</button>
+    </div>
+
+
+    <div class="card-wrapper">
+
+      <!-- Upload Image Card -->
+      <div class="upload-card method-card active" id="uploadCard">
+        <form action="/detect_face" method="POST" enctype="multipart/form-data">
+          <label class="file-label">Upload Image (JPG/PNG)</label>
+          <input type="file" name="image" accept=".jpg,.png" required />
+          <button type="submit" class="analyze-btn">Analyze</button>
+        </form>
+
+        {% if emotion_result and emotion_result.labels and emotion_result.probabilities %}
+        <div class="result-card">
+          <div class="result-label">
+            Emotion Detected: <strong>{{ emotion_result.top_emotion }}</strong><br/>
+            Confidence: {{ emotion_result.confidence }}%
+          </div>
+          <canvas id="emotionChart" width="300" height="200"></canvas>
+
+          <script id="emotion-data" type="application/json">
+            {
+              "labels": {{ emotion_result.labels | tojson }},
+              "probabilities": {{ emotion_result.probabilities | tojson }}
+            }
+          </script>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Webcam Card -->
+      <div class="webcam-card method-card" id="webcamCard">
+
+        <video id="video" width="400" height="300" autoplay muted></video>
+
+        <!-- Webcam Controls -->
+        <div class="webcam-controls">
+          <button onclick="beginWebcamStream()">Start</button>
+          <button onclick="stopWebcam()">Stop</button>
+          <button onclick="pauseWebcam()">Pause</button>
+          <button onclick="resumeWebcam()">Resume</button>
+        </div>
+        <div class="emotion-result">
+          <div class="emoji" id="emoji">😊</div>
+          <div class="emotion-info">
+            <p class="emotion-label" id="emotionLabel">Happiness</p>
+            <div class="progress-bar">
+              <div class="bar-fill" id="emotionBar" style="width: 80%;"></div>
+            </div>
+            <span class="emotion-type" id="emotionType">😊 Neutral</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <a href="{{ url_for('home') }}" class="back-btn">Back</a>
+  </div>
+</body>
+</html>
